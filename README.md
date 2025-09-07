@@ -1,88 +1,80 @@
-# Welcome to React Router!
+# 🎭 ジョークグラフ
 
-A modern, production-ready template for building full-stack React applications using React Router.
+視覚的な印象を操作できるジョークな表作成
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-blue)
+![React](https://img.shields.io/badge/React-19.1.0-61dafb)
+![React Router](https://img.shields.io/badge/React_Router-7.7.1-ca4245)
 
-## Features
+## 📋 概要
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+ジョークグラフは、実際の数値を変更せずにグラフの視覚的な印象操作できるツールです。
 
-## Getting Started
+## ✨ 主な機能
 
-### Installation
+### 📊 グラフ生成
 
-Install the dependencies:
+- **棒グラフ**
+- **線グラフ**
 
-```bash
-npm install
-```
+### 🔧 印象操作機能
 
-### Development
+- **Y軸基準値調整**: Y軸の最小値・最大値をスライダーで調整
+- **グリッド線表示**: データの正確性を判断しやすくする補助線
 
-Start the development server with HMR:
+### 📁 データ管理
 
-```bash
-npm run dev
-```
+- **自由なデータ入力**: 項目名と数値を自由に設定（最大10個）
+- **サンプルデータ**: 選挙結果、売上データ、支持率などのプリセット
+- **バリデーション**: 入力データの妥当性チェック
 
-Your application will be available at `http://localhost:5173`.
+### 💾 エクスポート機能
 
-## Building for Production
+- **PNG保存**
+- **自動ファイル名**
 
-Create a production build:
+## 🎯 使用方法
 
-```bash
-npm run build
-```
+### 1. データ入力
 
-## Deployment
+1. **グラフタイトル**を入力
+2. **グラフタイプ**（棒グラフ/線グラフ）を選択
+3. **データポイント**を入力（ラベルと数値）
+4. 必要に応じて**サンプルデータ**を読み込み
+5. **「グラフを生成」**ボタンをクリック
 
-### Docker Deployment
+### 2. 印象操作
 
-To build and run using Docker:
+1. **印象操作設定**パネルでY軸の範囲を調整
+   - **Y軸最小値**: グラフの下限を変更
+   - **Y軸最大値**: グラフの上限を変更
+2. **グリッド線**の表示/非表示を切り替え
+3. リアルタイムで印象の変化を確認
 
-```bash
-docker build -t my-app .
+### 3. 保存
 
-# Run the container
-docker run -p 3000:3000 my-app
-```
+1. グラフの**「PNG保存」**ボタンをクリック
+2. PNG画像がダウンロード
 
-The containerized application can be deployed to any platform that supports Docker, including:
+## 📚 印象操作の仕組み
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+### Y軸基準値操作
 
-### DIY Deployment
+- Y軸を0以外から開始することで、微小な差を誇張
+- 例: 45% vs 48% → Y軸を40%から開始すると大きな差に見える
 
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
+### 範囲圧縮
 
-Make sure to deploy the output of `npm run build`
+- Y軸の最大値を調整して、データ間の差を視覚的に強調/弱化
+- 狭い範囲 = 差が大きく見える
+- 広い範囲 = 差が小さく見える
 
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
+### グリッド線の効果
 
-## Styling
+- グリッド線があると正確な値を読み取りやすい
+- グリッド線がないと印象による判断になりやすい
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+## 免責事項
 
----
-
-Built with ❤️ using React Router.
-# joke-graph
+このアプリケーションは教育目的で作成されています。実際のデータ分析や意思決定には使用しないでください。グラフの印象操作は、メディアリテラシーの学習のみを目的としています。
